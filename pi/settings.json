@@ -1,6 +1,6 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
-  "lastChangelogVersion": "1.5.0",
+  "lastChangelogVersion": "1.8.0",
   "defaultProvider": "opencode-go",
   "defaultModel": "deepseek-v4.1-flash",
   "defaultThinkingLevel": "max",
@@ -22,18 +22,13 @@
   "quietStartup": true,
   "enabledModels": [
     "opencode-go/deepseek-v4.1-flash",
-    "google/gemini-3.1-pro-preview",
-    "google/gemini-flash-latest",
+    "google/gemini-4-neon",
+    "google/gemini-4-hydrogen",
     "openai/gpt-6-luna",
-    "openai/gpt-6.1-sol",
-    "openai/gpt-6-astra",
-    "opencode-go/kimi-k3",
-    "opencode-go/deepseek-v4-pro",
-    "command-code/deepseek/deepseek-v4-pro",
     "opencode-go/muse-spark-1.3-contributor",
-    "opencode-go/glm-5.3",
-    "opencode-go/glm-5.3-flash",
-    "command-code/deepseek/deepseek-v4.1-flash"
+    "command-code/deepseek/deepseek-v4.1-flash",
+    "openai/gpt-6.2-sol",
+    "openai/gpt-6.2-astra"
   ],
   "terminal": {
     "showTerminalProgress": true,

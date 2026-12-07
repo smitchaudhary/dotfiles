@@ -32,4 +32,34 @@ export default function (pi: ExtensionAPI) {
       ctx.shutdown();
     },
   });
+
+  // /rename -> same as /name
+  pi.registerCommand("rename", {
+    description: "Set session display name (alias for /name)",
+    handler: async (args, ctx) => {
+      const name = args.trim();
+
+      // No argument: show the current name, mirroring /name's behavior.
+      if (!name) {
+        const current = pi.getSessionName();
+        if (current) {
+          ctx.ui.notify(`Session name: ${current}`, "info");
+        } else {
+          ctx.ui.notify("Usage: /rename <name>", "warning");
+        }
+        return;
+      }
+
+      pi.setSessionName(name);
+      const applied = pi.getSessionName() ?? name;
+      if (applied !== name) {
+        ctx.ui.notify(
+          `Session name was normalized from ${JSON.stringify(name)} to ${JSON.stringify(applied)}`,
+          "warning",
+        );
+      } else {
+        ctx.ui.notify(`Session name set: ${applied}`, "info");
+      }
+    },
+  });
 }

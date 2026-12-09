@@ -2,7 +2,7 @@ import * as crypto from "node:crypto";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
-import { getAgentDir, loadEntriesFromFile, type SessionEntry } from "@earendil-works/pi-coding-agent";
+import { getAgentDir, parseSessionEntries, type SessionEntry } from "@earendil-works/pi-coding-agent";
 import type {
 	ActivityEvent,
 	ActorRecord,
@@ -264,9 +264,12 @@ export class SubagentStore {
 		const record = this.actors.get(actorPath);
 		if (!record || !fs.existsSync(record.sessionFile)) return [];
 
-		let rawEntries: ReturnType<typeof loadEntriesFromFile>;
+		let rawEntries: SessionEntry[];
 		try {
-			rawEntries = loadEntriesFromFile(record.sessionFile);
+			// NOTE: parseSessionEntries is a public barrel export; loadEntriesFromFile never was
+			// (it lives in dist/core/session-manager.js as "exported for testing"), so jiti bound
+			// it to undefined and the call below threw into this catch, yielding [].
+			rawEntries = parseSessionEntries(fs.readFileSync(record.sessionFile, "utf-8")) as SessionEntry[];
 		} catch {
 			return [];
 		}

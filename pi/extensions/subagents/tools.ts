@@ -186,7 +186,7 @@ export function registerSubagentTools(
 			`Defaults to context="${config.defaultContext}" (fork clones your conversation, system prompt, tools, and model for prompt-cache reuse; pass context="fresh" for independent reviews, clean scouts, or to override model).`,
 		promptSnippet: "Spawn a background subagent actor (fork by default, or fresh context with optional model override)",
 		promptGuidelines: [
-			"Use spawn_agent for parallelizable, deep, or independent subtasks. Results arrive automatically when a subagent finishes — do not sleep or poll; either keep working, end your turn to be woken, or call wait_agent once if blocked.",
+			"Use spawn_agent for parallelizable, deep, or independent subtasks. Results arrive automatically as a follow-up message when a subagent finishes, so never sleep, poll, or block on wait_agent: keep working on non-overlapping work, or end your turn and let the user keep the conversation going — the completion will wake you.",
 			"Use spawn_agent with context='fresh' for independent reviews, clean recon, or when overriding model (provider/id[:thinking]). Omit model when forking to preserve prompt-cache reuse.",
 		],
 		parameters: Type.Object({
@@ -349,10 +349,13 @@ export function registerSubagentTools(
 		name: "wait_agent",
 		label: "Wait Agent",
 		description:
-			"Wait for subagent actor(s) to finish their current turn. " +
-			"Use sparingly — background completions push automatically when you end your turn. " +
+			"Block until subagent actor(s) settle. This is a last resort — completions are pushed to you automatically as a follow-up message, so ending your turn always works and hands control back to the user. " +
+			"Only call it when you genuinely cannot proceed without that specific result right now; never call it just to wait around. " +
 			"If targets are provided, waits until all specified actors settle; if omitted, waits until any running direct child settles.",
-		promptSnippet: "Block only when necessary to wait for background subagents to settle",
+		promptSnippet: "Last-resort blocking wait for subagents (prefer ending your turn — completions arrive automatically)",
+		promptGuidelines: [
+			"Rarely use wait_agent. Subagents always report back on their own, so the default is to end your turn (the user can keep talking) and be woken by the completion. Block only when the very next step is impossible without that specific result.",
+		],
 		parameters: Type.Object({
 			targets: Type.Optional(
 				Type.Array(Type.String(), {

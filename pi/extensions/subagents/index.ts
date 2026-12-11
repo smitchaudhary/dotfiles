@@ -11,7 +11,7 @@ import { type AmbientUIState, openSubagentsInspector, updateAmbientUI } from "./
  *
  * - Fork-by-default (prompt-cache preserving) + fresh context on demand
  * - Durable disk-backed actors (running -> idle / stopped / failed, lazy reload)
- * - Background push with coalescing + optional wait_agent escape hatch
+ * - Background push with coalescing; wait_agent is a documented last resort
  * - Capped tree ownership + async hybrid mesh (send_message + passive board)
  * - Config-driven workspace isolation (jj workspaces first, git worktree fallback)
  * - Native usage rollup via pi.appendUsage() + interactive TUI inspector overlay

@@ -55,4 +55,3 @@ uv "ruff"
 uv "ty"
 
 npm "@earendil-works/pi-coding-agent"
-npm "command-code"

@@ -24,8 +24,8 @@ import {
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 const DEFAULT_BASE_URL = "https://api.commandcode.ai";
-const INFERENCE_ROUTE = "/alpha/generate";
-const CLI_VERSION = "1.88.0";
+const INFERENCE_ROUTE = "/v1/generate";
+const CLI_VERSION = "1.96.1";
 
 // ---------------------------------------------------------------------------
 // Model catalog
@@ -336,9 +336,11 @@ function streamCommandCode(
       const baseUrl = model.baseUrl || DEFAULT_BASE_URL;
       const headers: Record<string, string> = {
         "Content-Type": "application/json",
+        "User-Agent": "cli",
         Authorization: `Bearer ${apiKey}`,
         "x-command-code-version": CLI_VERSION,
         "x-cli-environment": "production",
+        "x-cli-surface": "cli",
         ...(options?.headers as Record<string, string> | undefined),
       };
 
@@ -653,8 +655,10 @@ export default function (pi: ExtensionAPI) {
     authHeader: true,
     api: "command-code-inference",
     headers: {
+      "User-Agent": "cli",
       "x-command-code-version": CLI_VERSION,
       "x-cli-environment": "production",
+      "x-cli-surface": "cli",
     },
     models: [...MODEL_BY_ID.values()].map((def) => ({
       id: def.id,

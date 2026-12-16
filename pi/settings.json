@@ -22,6 +22,7 @@
   "quietStartup": true,
   "enabledModels": [
     "opencode-go/deepseek-v4.1-flash",
+    "opencode-go/deepseek-v4.1-flash-fast",
     "google-ai-ultra/gemini-4-neon",
     "google-ai-ultra/gemini-4-hydrogen",
     "openai/gpt-6-luna",
